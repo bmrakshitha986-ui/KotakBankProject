@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kotak Bank</title>
+  <link rel="stylesheet" href="style1.css">
+  <link rel="icon" href="C:\Users\raksh\OneDrive\Documents\Rakshitha Fullstack\kotak-bank-project\kotak_icon2.png" type="image/x-icon">
+  <style>
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      background:white;
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-left: 40px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .header img {
+      height: 80px;
+    }
+
+    .container {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px;
+  flex-wrap: wrap;
+
+  background-image: url("kotak-background-image");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+    /* LEFT CONTENT */
+    .content {
+      width: 40%;
+    }
+    .content h1 {
+      font-size: 38px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .content span {
+      color: black;
+      font-size: 52px;
+      font-weight: bold;
+    }
+    .content p {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    /* RIGHT FORM */
+    .right {
+      width: 320px;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .google-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2f6fd3;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+    .or {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #777;
+    }
+    .right input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .open-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right,#a0a8ff,#8c92d6);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .error {
+      display: none;
+      color: red;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+     INFO SECTION
+    .sec {
+      background: #e4002b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-weight: bold;
+    }
+    .info-section {
+      background: #f2f4f7;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .info-section1 {
+      width:60%;
+      margin:auto;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .info {
+      max-width: 750px;
+      margin: 15px auto 40px;
+      line-height: 1.6;
+    } 
+    /* TABLE */
+    .table-wrapper {
+      margin-top: 40px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .compare-table {
+      border-collapse: collapse;
+      width: 800px;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+    .compare-table th, .compare-table td {
+      padding: 18px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    .compare-table th {
+      background: #f3f3f3;
+    }
+    .highlight {
+      background: #ffe6eb;
+    }
+    .recommended {
+      position: absolute;
+      right: 80px;
+      top: -25px;
+      background: #ff0044;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    /* BENEFITS */
+    .benefits {
+      background: #ff0044;
+      padding: 80px 150px;
+      border-radius: 20px;
+      width: 85%;
+      margin: 60px auto;
+      text-align: center;
+      color: white;
+    }
+    .benefit-sub {
+      max-width: 750px;
+      margin: 20px auto 50px;
+    }
+    .benefit-cards {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    .benefit-card {
+      flex: 1;
+      background: white;
+      color: black;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+    .benefit-card h3 {
+      margin-bottom: 10px;
+    }
+
+    /* OTHER BENEFITS */
+    .other-benefits {
+      padding: 80px 10%;
+      background: #f6f7fb;
+    }
+    .other-benefits h2 {
+      margin-bottom: 20px;
+    }
+    .other-benefits ul {
+      line-height: 1.8;
+    }
+    .other-benefits li {
+      margin-bottom: 10px;
+    }
+
+    /* STEPS */
+    .steps {
+      padding: 80px 10%;
+      text-align: center;
+      background: white;
+    }
+    .step-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .step {
+      width: 30%;
+      margin-bottom: 20px;
+    }
+
+    .app-section {
+  padding: 80px 10%;
+  background: #f5f6f8;
+}
+
+.app-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.app-text {
+  width: 45%;
+}
+
+.app-text h2 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+
+/* SMALL TESTIMONIAL SECTION */
+
+.testimonial-section {
+  background: #ff0044;
+  color: white;
+  text-align: center;
+  padding: 70px 20px 100px;   /* Reduced padding */
+  position: relative;
+  border-bottom-left-radius: 50% 50px;
+  border-bottom-right-radius: 50% 50px;
+}
+
+.quote-icon {
+  font-size: 60px;   /* Smaller quote */
+  opacity: 0.2;
+  margin-bottom: 5px;
+}
+
+.testimonial-section h2 {
+  font-size: 26px;   /* Smaller heading */
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  background: white;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+}
+
+.testimonial-text {
+  font-size: 16px;   /* Smaller text */
+  max-width: 600px;
+  margin: 0 auto 15px;
+  line-height: 1.5;
+}
+
+.testimonial-section h3 {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.designation {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 15px;
+}
+.dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 30%;
+  margin: 0 5px;
+  opacity: 0.6;
+}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <img src="C:\Users\raksh\OneDrive\Documents\Rakshitha Fullstack\kotak-bank-project\Kotak_Mahindra_Bank_logo22.png" alt="Bank Logo">
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <div class="content">
+      <h1> One bank  account.<br> <span>Infinite possibilities.</span> </h1>
+      <p>₹6,000 Cashback with 811 Super</p>
+      <p>5.50% Interest with ActivMoney</p>
+      <p>100% Digital process</p>
+    </div>
+    <div class="right">
+      <button class="google-btn" onclick="continueGoogle()"> Continue with Google </button>
+      <p class="or">Or enter details</p>
+      <div class="error" id="error"> Please fill all fields correctly! </div>
+      <input type="text" id="mobile" placeholder="Mobile Number">
+      <input type="email" id="email" placeholder="Email ID">
+      <input type="text" id="pin" placeholder="PIN Code">
+      <button class="open-btn" onclick="openAccount()"> Open Account </button>
+    </div>
+  </div>
+
+  <section class="sec" style="background-color: #e4002b;padding: 20px;">
+    Open your account With a one-time 2,000 deposit
+  </section>
+
+  <section class="info-section" style="padding: 100px;">
+    <h1> Open Zero Balance Savings Account Online & Earn up to 5.50% p.a.*With Active Money. </h1>
+    <p>Kotak811 brings you a zero balance savings account designed for today’s digital users. You can complete online zero balance account opening instantly with just Aadhaar and PAN. Enjoy attractive interest rates, cashback rewards, and 100+ banking features and services through the Kotak Bank 811 App - all without maintaining any minimum balance.</p>
+    <p>Whether you are at home, work, or travelling, your account is always accessible. Kotak811 is one of the most sought-after options for zero balance account opening in India - secure, fast, and entirely digital.</p>
+  </section>
+
+  <section class="info-section1">
+    <h1>Compare Zero Balance Savings Accounts Offered by Kotak811</h1>
+    <p class="info">Among all the zero balance savings accounts in India, Kotak811 stands out by offering both a true Zero Balance option and an enhanced 811 Super variant.<br>You can compare the two accounts using the table below, and choose the one that best suits your needs.</p>
+    <div class="table-wrapper">
+      <div class="recommended">Recommended</div>
+      <table class="compare-table">
+        <tr>
+          <th>Features</th>
+          <th>Kotak 811</th>
+          <th class="highlight">811 Super</th>
+        </tr>
+        <tr>
+          <td>Monthly deposit</td>
+          <td>₹0</td>
+          <td class="highlight">₹10,000</td>
+        </tr>
+        <tr>
+          <td>Zero balance account</td>
+          <td>✔</td>
+          <td class="highlight">✔</td>
+        </tr>
+        <tr>
+          <td>Annual cashback</td>
+          <td>₹0</td>
+          <td class="highlight">Up to ₹6,000</td>
+        </tr>
+        <tr>
+          <td>Annual program fees</td>
+          <td>₹0</td>
+          <td class="highlight">₹399</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <h1>Benefits of Kotak811 Zero Balance Savings Account</h1>
+    <p class="benefit-sub">Opening a zero balance savings account online with Kotak811 gives you the following benefits:</p>
+    <div class="benefit-cards">
+      <div class="benefit-card">
+        <h3>Zero balance commitment</h3>
+        <p>Keep your account at ₹0 with no penalties</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Attractive interest rates</h3>
+        <p>Earn up to 5.50% p.a. with ActiveMoney's auto sweep</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Free digital debit card</h3>
+        <p>Start transacting instantly with a virtual card</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Cashback rewards</h3>
+        <p>Up to 250 cashback on UPI Transactions</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="other-benefits">
+    <h2>Other benefits that you get:</h2>
+    <ul>
+      <li><b>Daily transaction freedom:</b> You can move money or make payments up to ₹1 lakh in a single day, so regular usage does not feel restricted.</li>
+      <li><b>Global support:</b> VISA’s customer service line is available all hours, across countries, which helps if something goes wrong when abroad.</li>
+      <li><b>Wider financial coverage:</b> Savings, bill payments, everyday shopping, even investments and loan repayments — the account is meant to handle all of it.</li>
+      <li><b>Convenience of digital banking:</b>No branch visits required; the account can be opened remotely. KYC can be finished through a secure video call, after which transactions can begin without delay.</li>
+      <li><b>Full suite of transfers:</b> NEFT, RTGS, IMPS, UPI — all major options are included, and without fees.</li>
+      <li><b>Account flexibility:</b> Either keep to the classic Zero Balance Account for the basics or opt for 811 Super Zero Balance Account to add benefits like higher cashback, cheque book access, and insurance that stretches wider.</li>
+    </ul>
+  </section>
+
+  <section class="steps">
+    <h1>How to Open a Kotak811 Digital Zero Balance Savings Account</h1>
+    <p>You can complete the process of zero balance account opening online in just a few minutes through the Kotak811 App, or through our website.</p>
+    <div class="step-row">
+      <div class="step">
+        <h3>STEP 1</h3>
+        <p>Enter basic details</p>
+      <p>your mobile number, email ID, and PIN code</p>
+      </div>
+      <div class="step">
+        <h3>STEP 2</h3>
+        <p>Verify and complete VKYC</p>
+      <p>Authenticate with Aadhaar</p>
+      <p>and PAN, followed by VKYC</p>
+      </div>
+      <div class="step">
+        <h3>STEP 3</h3>
+        <p>Fund your account</p>
+        <p>Deposit the initially-required ₹2,000</p>
+        <p>for the Zero Balance Account, or</p>
+        <p>₹10,000 for the 811 Super Account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="app-section">
+  <div class="app-container">
+
+    <section class="features">
+    
+    <div class="left">
+        <h1>Explore 100+ banking features<br>with the new Kotak811 App</h1>
+        
+        <div class="rating">
+            ⭐⭐⭐⭐⭐ 4.8 Ratings <br>
+            1.5 Cr+ Downloads
+        </div>
+ 
+        <button class="btn">Open Account</button>
+    </div>
+
+    <div class="right">
+        <img src="C:\Users\raksh\OneDrive\Documents\Rakshitha Fullstack\kotak-bank-project\97f89589-bdc0-4ccd-b0bd-c89072f69361.png" alt="App Image"
+        style="width: 900px;">
+    </div>
+
+</section>
+
+  </div>
+</section>
+
+<section class="testimonial-section">
+
+  <div class="quote-icon">“</div>
+  <h2>Customer Testimonials</h2>
+
+  <div class="avatar"></div>
+
+  <p class="testimonial-text" id="testimonialText"></p>
+  <h3 id="customerName"></h3>
+  <p class="designation" id="customerRole"></p>
+
+  <div class="dots">
+    <span onclick="showTestimonial(0)"></span>
+    <span onclick="showTestimonial(1)"></span>
+    <span onclick="showTestimonial(2)"></span>
+  </div>
+
+</section>
+
+<section>
+
+  <div class="end">
+    <h1>Key features of Kotak811 Super Savings A/c</h1>
+</section>
+
+<div class="cards">
+        <div class="card">
+            <h2>Guaranteed 5% Cashback on every spend</h2>
+            <p>Get flat 5% cashback up to ₹500 every month on your Debit Card spends.</p>
+        </div>
+<div class="card">
+            <h2>Higher limits on Free Platinum Debit Card</h2>
+            <p>Enjoy a higher daily withdrawal limit of ₹1 lakh and a spend limit of ₹3 lakhs.</p>
+        </div>
+<div class="card">
+            <h2>Dedicated customer service</h2>
+            <p>Use the 'Click to call' feature in our Kotak811 App for a prompt call back from our team.</p>
+        </div>
+    </div>
+
+<section class="faq-section">
+    <h2>FAQs</h2>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Will I have to maintain a minimum balance for this programme?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>No. You don’t have to maintain any balance to remain a part of this program.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What happens if I miss a deposit?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>If you miss a monthly deposit, your 811 Super membership continues, you just won’t qualify for cashback that month.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Do I have to deposit ₹10,000 in one transaction or can I split it?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>It has to be one single deposit of ₹10,000 to qualify for the plan benefits.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What is the cashback structure?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Cashback is 5% on eligible spends, up to a maximum of ₹500 per month.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Which type of transactions will be considered for cashback?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Only debit card spends (excluding cash withdrawals and other ineligible transactions) are considered for cashback.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Do I need to spend via Debit Card only?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes. Only eligible Debit Card transactions are counted for cashback.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Will ATM transactions be considered for cashback?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>No. ATM cash withdrawals are not considered for cashback.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        How do I cancel the plan?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>To cancel, simply contact customer support or chat with Kotak811 support from the app.</p>
+      </div>
+    </div>
+
+  </section>
+  <footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-top">
+
+      <div class="footer-social">
+        <h3>Follow us</h3>
+        </div>
+      </div>
+
+      <div class="footer-contact">
+        <p>Need help?<br>Connect with us through the below channels</p>
+        <p class="call-us">Call us on: <strong>1860 266 0811</strong></p>
+        <a href="https://api.whatsapp.com/send?phone=+917710811811&text=Hi" target="_blank" class="whatsapp-btn">
+          <img src="C:\Users\raksh\OneDrive\Documents\Rakshitha Fullstack\kotak-bank-project\Watsapp-icon.avif" alt="WhatsApp"> Chat with us
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-middle">
+
+      <div class="footer-links">
+        <h4>Savings</h4>
+        <a href="#">Savings Accounts</a>
+        <a href="#"><p>Zero Balance Digital Savings</p></a>
+        <a href="#"><p>Super Savings Account</p></a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Cards</h4>
+        <a href="#">Credit Card Against FD</a>
+        <a href="#">Kotak811 super.money Credit Card</a>
+        <a href="#">811 Credit Card</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Loans</h4>
+        <a href="#">Personal Loan</a>
+        <a href="#">Pre Approved Personal Loan</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Calculators</h4>
+        <a href="#">FD Calculator</a>
+        <a href="#">Simple Interest Calculator</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Fees & Charges</h4>
+        <a href="#">Savings Account Fees and Charges</a>
+        <a href="#">811 Super Fees and Charges</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <img src="c:\Users\raksh\OneDrive\Documents\Rakshitha Fullstack\kotok logo" alt="Kotak Mahindra Bank Logo">
+      <p>&copy; 2026 Kotak Mahindra Bank. All Rights Reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+  <script>
+    function continueGoogle() {
+      alert("Redirecting to Google sign-in...");
+    }
+
+    function openAccount() {
+      let mobile = document.getElementById("mobile").value;
+      let email = document.getElementById("email").value;
+      let pin = document.getElementById("pin").value;
+      let error = document.getElementById("error");
+
+      if (mobile === "" || email === "" || pin === "") {
+        error.style.display = "block";
+      } else {
+        error.style.display = "none";
+        alert("Account created successfully!");
+        document.getElementById("mobile").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("pin").value = "";
+      }
+    }
+    const testimonials = [
+  {
+    text: "Wow! Loving the 811 Super account. They offer monthly cashbacks, free cheque book and insurance cover.",
+    name: "Rakshitha B M",
+    role: "IT Professional"
+  },
+  {
+    text: "One of the best premium savings account which is pocket friendly!.",
+    name: "Puneeth",
+    role: "Business Owner"
+  },
+  {
+    text: "Kotak Bank 811 super savings Account is safe,easy and rewarding.",
+    name: "Mamatha",
+    role: "Student"
+  }
+];
+
+function showTestimonial(index) {
+  document.getElementById("testimonialText").innerText = testimonials[index].text;
+  document.getElementById("customerName").innerText = testimonials[index].name;
+  document.getElementById("customerRole").innerText = testimonials[index].role;
+
+  let dots = document.querySelectorAll(".dots span");
+  dots.forEach(dot => dot.style.opacity = "0.5");
+  dots[index].style.opacity = "1";
+}
+
+/* Show first testimonial by default */
+showTestimonial(0);
+
+  </script>
+
+</body>
+</html>
